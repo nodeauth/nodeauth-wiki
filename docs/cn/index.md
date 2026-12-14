@@ -1,12 +1,12 @@
 ---
 layout: home
-title: "NodeAuth 官方文档 – 跨平台 2FA/TOTP 验证码 App、浏览器插件与自建指南"
+title: "NodeAuth Wiki – 官方使用文档、2FA 迁移与自建部署指南"
 titleTemplate: false
-description: "NodeAuth 官方文档 - 跨平台二步验证 (2FA/TOTP) 工具，涵盖 iOS/Android 手机 App、浏览器插件与 Cloudflare Worker / Docker 自建服务端。"
+description: "NodeAuth Wiki 官方文档 – 跨平台二步验证 (2FA/TOTP) 指南，涵盖 iOS/Android 手机 App、浏览器插件与 Cloudflare Worker / Docker 自建服务端。"
 
 hero:
-  name: NodeAuth
-  tagline: 安全、好用的二步验证 (2FA / TOTP) 工具：手机 App、浏览器插件与私有自建服务端
+  name: NodeAuth Wiki
+  tagline: NodeAuth 官方使用文档：涵盖手机 App、浏览器插件、数据迁移与自建服务端 (BYOS) 部署指南
   actions:
     - theme: brand
       text: 下载手机 App

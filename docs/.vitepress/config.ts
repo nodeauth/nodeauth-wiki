@@ -6,11 +6,11 @@ const zhThemeConfig = {
     logo: { src: '/logo.svg', alt: 'NodeAuth Logo' },
     siteTitle: 'NodeAuth Wiki',
     nav: [
-        { text: '🏠 首页', link: '/cn/' },
         { text: '🚀 认识 NodeAuth', link: '/cn/features/' },
         { text: '📱 移动客户端', link: '/cn/app/' },
         { text: '🧩 浏览器插件', link: '/cn/extension/' },
-        { text: '🛠️ 自建服务端', link: '/cn/deploy/' }
+        { text: '🛠️ 自建服务端', link: '/cn/deploy/' },
+        { text: '🌐 官网', link: 'https://nodeauth.io/cn/' }
     ],
 
     sidebar: [
@@ -93,11 +93,11 @@ const enThemeConfig = {
     logo: { src: '/logo.svg', alt: 'NodeAuth Logo' },
     siteTitle: 'NodeAuth Wiki',
     nav: [
-        { text: '🏠 Home', link: '/' },
         { text: '🚀 Overview', link: '/features/' },
         { text: '📱 Mobile App', link: '/app/' },
         { text: '🧩 Extension', link: '/extension/' },
-        { text: '🛠️ Self-Host (BYOS)', link: '/deploy/' }
+        { text: '🛠️ Self-Host (BYOS)', link: '/deploy/' },
+        { text: '🌐 NodeAuth.io', link: 'https://nodeauth.io/' }
     ],
     sidebar: [
         {
@@ -245,16 +245,16 @@ export default defineConfig({
         root: {
             label: 'English',
             lang: 'en',
-            title: 'NodeAuth Official Docs',
-            titleTemplate: ':title | NodeAuth 2FA Authenticator',
+            title: 'NodeAuth Wiki',
+            titleTemplate: ':title | NodeAuth Wiki',
             themeConfig: enThemeConfig
         },
         cn: {
             label: '简体中文',
             lang: 'zh-CN',
             link: '/cn/',
-            title: 'NodeAuth 官方文档',
-            titleTemplate: ':title | NodeAuth 2FA 身份验证器',
+            title: 'NodeAuth Wiki',
+            titleTemplate: ':title | NodeAuth Wiki',
             themeConfig: zhThemeConfig
         }
     },
@@ -334,7 +334,7 @@ export default defineConfig({
         const pageUrl = `${hostname}/${canonicalPath}`
         const stripEmoji = (s: string) => s.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim()
         const siteName = 'NodeAuth Wiki'
-        const cleanPageTitle = stripEmoji(pageData.title || '') || (isZh ? 'NodeAuth 官方文档' : 'NodeAuth Official Docs')
+        const cleanPageTitle = stripEmoji(pageData.title || '') || siteName
         const resolvedDesc = pageData.description || (isZh
             ? 'NodeAuth 是跨平台二步验证（2FA）身份验证器，涵盖手机客户端、浏览器插件与自建服务端。'
             : 'NodeAuth is a private, cross-platform 2FA authenticator across Mobile App, Browser Extension, and Self-Hosted Server.')
@@ -353,15 +353,32 @@ export default defineConfig({
         head.push(['meta', { name: 'twitter:description', content: resolvedDesc }])
         head.push(['meta', { name: 'twitter:image', content: `${hostname}/og-cover.png` }])
 
-        // 添加 Schema.org JSON-LD 结构化数据（对照 Google Search Central 与 GEO 实体规范）
+        // 添加 Schema.org JSON-LD 结构化数据（与主站 nodeauth.io 共享统一实体 @id，避免重复声明冲突）
         const orgPublisher = {
             '@type': 'Organization',
             '@id': 'https://nextmatrix.app/#organization',
             name: 'NextMatrix LLC',
             url: 'https://nextmatrix.app/',
-            sameAs: ['https://github.com/nextmatrixllc']
+            logo: {
+                '@type': 'ImageObject',
+                url: 'https://nodeauth.io/og-image.png'
+            },
+            sameAs: ['https://nextmatrix.app/', 'https://github.com/nextmatrixllc/nodeauth']
         }
         const websiteId = isZh ? `${hostname}/cn/#website` : `${hostname}/#website`
+        const mainSiteUrl = isZh ? 'https://nodeauth.io/cn/' : 'https://nodeauth.io/'
+        const wikiWebsiteNode = {
+            '@type': 'WebSite',
+            '@id': websiteId,
+            name: siteName,
+            alternateName: isZh
+                ? ['NodeAuth 官方文档', 'NodeAuth 文档', 'NodeAuth 帮助中心']
+                : ['NodeAuth Docs', 'NodeAuth Official Docs', 'NodeAuth Help Center'],
+            url: isZh ? `${hostname}/cn/` : `${hostname}/`,
+            inLanguage: isZh ? 'zh-CN' : 'en',
+            about: { '@id': 'https://nodeauth.io/#software' },
+            publisher: { '@id': 'https://nextmatrix.app/#organization' }
+        }
 
         const sectionMap: Record<string, { zh: string; en: string; path: string }> = {
             features: { zh: '认识 NodeAuth', en: 'Overview & License', path: '/features/' },
@@ -378,44 +395,21 @@ export default defineConfig({
         let jsonLd: Record<string, any>
 
         if (isHome) {
-            const softwareApp = {
-                '@type': 'SoftwareApplication',
-                '@id': 'https://nodeauth.io/#software',
-                name: 'NodeAuth',
-                applicationCategory: 'SecurityApplication',
-                operatingSystem: 'iOS, Android, Chrome, Safari, Edge, Firefox, Web',
-                inLanguage: isZh ? 'zh-CN' : 'en',
-                description: resolvedDesc,
-                url: 'https://nodeauth.io/',
-                image: `${hostname}/og-cover.png`,
-                screenshot: `${hostname}/og-cover.png`,
-                sameAs: [
-                    'https://github.com/nextmatrixllc/nodeauth',
-                    'https://github.com/nodeauth/nodeauth-byos',
-                    'https://apps.apple.com/app/id6820337516',
-                    'https://play.google.com/store/apps/details?id=com.nextmatrix.nodeauth',
-                    'https://chromewebstore.google.com/detail/nodeauth/ejknfokfdojopelcbidgchnopeapnjgd',
-                    'https://microsoftedge.microsoft.com/addons/detail/nodeauth/bclpbakllopgjhelikbhccpjkgbmfpgd',
-                    'https://addons.mozilla.org/en-US/firefox/addon/nodeauth/'
-                ],
-                offers: {
-                    '@type': 'Offer',
-                    price: '0',
-                    priceCurrency: 'USD'
-                },
-                publisher: orgPublisher
-            }
+            // 文档站首页不再重复声明 SoftwareApplication，统一通过 @id 引用主站 nodeauth.io/#software 真源
             const graph: Record<string, any>[] = [
+                orgPublisher,
+                wikiWebsiteNode,
                 {
-                    '@type': 'WebSite',
-                    '@id': websiteId,
-                    name: isZh ? 'NodeAuth 官方文档' : siteName,
-                    alternateName: ['NodeAuth', 'NodeAuth Docs', 'NodeAuth 2FA Docs'],
+                    '@type': 'WebPage',
+                    '@id': `${pageUrl}#webpage`,
                     url: pageUrl,
+                    name: cleanPageTitle,
+                    description: resolvedDesc,
                     inLanguage: isZh ? 'zh-CN' : 'en',
-                    publisher: orgPublisher
-                },
-                softwareApp
+                    isPartOf: { '@id': websiteId },
+                    about: { '@id': 'https://nodeauth.io/#software' },
+                    relatedLink: mainSiteUrl
+                }
             ]
             jsonLd = { '@context': 'https://schema.org', '@graph': graph }
         } else {
@@ -454,6 +448,8 @@ export default defineConfig({
             jsonLd = {
                 '@context': 'https://schema.org',
                 '@graph': [
+                    orgPublisher,
+                    wikiWebsiteNode,
                     {
                         '@type': 'BreadcrumbList',
                         itemListElement: breadcrumbItems
@@ -469,8 +465,8 @@ export default defineConfig({
                         about: { '@id': 'https://nodeauth.io/#software' },
                         datePublished,
                         ...(dateModified ? { dateModified } : {}),
-                        author: orgPublisher,
-                        publisher: orgPublisher
+                        author: { '@id': 'https://nextmatrix.app/#organization' },
+                        publisher: { '@id': 'https://nextmatrix.app/#organization' }
                     }
                 ]
             }

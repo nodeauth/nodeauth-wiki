@@ -1,12 +1,12 @@
 ---
 layout: home
-title: "NodeAuth Docs – 2FA / TOTP App, Browser Extension & Self-Hosting"
+title: "NodeAuth Wiki – Docs, 2FA Migration & Self-Hosting Guides"
 titleTemplate: false
-description: "NodeAuth Official Docs – Private 2FA/TOTP authenticator across iOS/Android Mobile App, Browser Extension, and Cloudflare Worker / Docker self-hosted server."
+description: "NodeAuth Wiki – Official docs for NodeAuth 2FA/TOTP across iOS/Android Mobile App, Browser Extension, and Cloudflare Worker / Docker self-hosted server."
 
 hero:
-  name: NodeAuth
-  tagline: Simple, private 2FA/TOTP authenticator across iOS/Android Mobile App, Browser Extension, and Self-Hosted Server
+  name: NodeAuth Wiki
+  tagline: Official documentation for NodeAuth Mobile App, Browser Extension, 2FA migration, and Self-Hosted (BYOS) deployment.
   actions:
     - theme: brand
       text: Download App
