@@ -5,6 +5,10 @@
         {{ isZh ? 'NodeAuth 官网' : 'NodeAuth.io' }}
       </a>
       <span class="sep" aria-hidden="true">·</span>
+      <a :href="isZh ? 'https://nodeauth.io/cn/resources/' : 'https://nodeauth.io/resources/'">
+        {{ isZh ? '对比与指南' : 'Resources' }}
+      </a>
+      <span class="sep" aria-hidden="true">·</span>
       <a :href="isZh ? 'https://nodeauth.io/cn/#pricing' : 'https://nodeauth.io/#pricing'">
         {{ isZh ? '价格与授权' : 'Pricing' }}
       </a>

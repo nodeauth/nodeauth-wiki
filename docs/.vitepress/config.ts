@@ -353,29 +353,32 @@ export default defineConfig({
         head.push(['meta', { name: 'twitter:description', content: resolvedDesc }])
         head.push(['meta', { name: 'twitter:image', content: `${hostname}/og-cover.png` }])
 
-        // 添加 Schema.org JSON-LD 结构化数据（与主站 nodeauth.io 共享统一实体 @id，避免重复声明冲突）
+        // 添加 Schema.org JSON-LD 结构化数据（与主站 nodeauth.io 和母站 nextmatrix.app 共享统一实体 @id）
         const orgPublisher = {
             '@type': 'Organization',
             '@id': 'https://nextmatrix.app/#organization',
             name: 'NextMatrix LLC',
             url: 'https://nextmatrix.app/',
-            logo: {
-                '@type': 'ImageObject',
-                url: 'https://nodeauth.io/og-image.png'
-            },
+            logo: 'https://nextmatrix.app/logo.svg',
             sameAs: ['https://nextmatrix.app/', 'https://github.com/nextmatrixllc/nodeauth']
         }
-        const websiteId = isZh ? `${hostname}/cn/#website` : `${hostname}/#website`
+        // Google Site Name 仅支持子域根级 WebSite，中英文共用同一根级实体锚点
+        const websiteId = `${hostname}/#website`
         const mainSiteUrl = isZh ? 'https://nodeauth.io/cn/' : 'https://nodeauth.io/'
         const wikiWebsiteNode = {
             '@type': 'WebSite',
             '@id': websiteId,
             name: siteName,
-            alternateName: isZh
-                ? ['NodeAuth 官方文档', 'NodeAuth 文档', 'NodeAuth 帮助中心']
-                : ['NodeAuth Docs', 'NodeAuth Official Docs', 'NodeAuth Help Center'],
-            url: isZh ? `${hostname}/cn/` : `${hostname}/`,
-            inLanguage: isZh ? 'zh-CN' : 'en',
+            alternateName: [
+                'NodeAuth Docs',
+                'NodeAuth Official Docs',
+                'NodeAuth Help Center',
+                'NodeAuth 官方文档',
+                'NodeAuth 文档',
+                'NodeAuth 帮助中心'
+            ],
+            url: `${hostname}/`,
+            inLanguage: ['en', 'zh-CN'],
             about: { '@id': 'https://nodeauth.io/#software' },
             publisher: { '@id': 'https://nextmatrix.app/#organization' }
         }
