@@ -41,4 +41,6 @@ Available offline inside **NodeAuth Mobile App (`Tools` tab)** and **Self-Hosted
 
 ## 🌐 BYOS Setup Helper: `tools.nodeauth.io`
 
-For **BYOS self-hosters**, **[tools.nodeauth.io](https://tools.nodeauth.io)** runs completely in your browser (zero uploads) to generate 32/64/128-character keys and encode/encrypt environment variables (`base64:`, `hex:`, `aes:`) before pasting them into your deployment config.
+For **BYOS self-hosters**, **[tools.nodeauth.io](https://tools.nodeauth.io/)** provides two toolsets:
+- **3-Minute Cloudflare Workers Deploy Wizard**: Automates repository forking, D1 database provisioning, security key injection, custom domain binding, and GitHub OAuth setup (tokens stay strictly in browser memory and pass through a stateless proxy with zero storage or logging).
+- **100% Browser-Local Crypto Utilities (Zero Uploads)**: Generate 32/64/128-character keys and encode/encrypt environment variables (`base64:`, `hex:`, `aes:`) offline before pasting them into Docker or manual configs.

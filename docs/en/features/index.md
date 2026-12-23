@@ -50,8 +50,9 @@ If you prefer hosting the interface and database on your own infrastructure, you
 | :--- | :--- | :--- |
 | **BYOS Repository** | <img src="/icons/github.svg" width="16" height="16" alt="GitHub icon" style="display:inline-block;vertical-align:middle;margin-right:6px;" /> **[nodeauth-byos](https://github.com/nodeauth/nodeauth-byos)** | Self-hosted 2FA backend & Web interface for Cloudflare Workers and Docker |
 | **Live Demo** | <img src="/icons/demo.svg" width="16" height="16" alt="Live Demo icon" style="display:inline-block;vertical-align:middle;margin-right:6px;" /> **[demo.nodeauth.io](https://demo.nodeauth.io)** | Online interactive demo to preview the Self-Hosted Server (BYOS) Web UI |
+| **3-Minute Deploy Wizard** | **[tools.nodeauth.io](https://tools.nodeauth.io/)** | Guided Cloudflare Workers deployment wizard plus local key & env encryption tools |
 
-> Full guide: [BYOS Deployment Overview](../deploy/) (use [tools.nodeauth.io](https://tools.nodeauth.io) locally during setup to generate random keys and encrypted env configs)
+> Full guide: [BYOS Deployment Overview](../deploy/)
 
 ---
 

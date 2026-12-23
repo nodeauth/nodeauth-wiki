@@ -25,6 +25,6 @@ NodeAuth is developed and maintained by [NextMatrix LLC](https://nextmatrix.app)
 | **NodeAuth Hub** | [github.com/nextmatrixllc/nodeauth](https://github.com/nextmatrixllc/nodeauth) | Unified links for Mobile App (incl. Direct APK), Extension & BYOS |
 | **BYOS Server Repo** | [github.com/nodeauth/nodeauth-byos](https://github.com/nodeauth/nodeauth-byos) | Cloudflare Workers & Docker deployment templates |
 | **Browser Extension Repo** | [github.com/nodeauth/nodeauth-browser-extension](https://github.com/nodeauth/nodeauth-browser-extension) | Chrome / Safari / Edge / Firefox extension source & packages |
-| **Deploy Helper** | [tools.nodeauth.io](https://tools.nodeauth.io) | Client-side key generator & config encryptor |
+| **Deploy Helper** | [tools.nodeauth.io](https://tools.nodeauth.io/) | 3-minute Cloudflare Workers deploy wizard, local key generator & env encryptor |
 | **Live Demo** | [demo.nodeauth.io](https://demo.nodeauth.io) | Try the Self-Hosted Server (BYOS) Web UI online without deploying |
 | **Official Wiki** | [wiki.nodeauth.io](https://wiki.nodeauth.io) | Bilingual guides for all NodeAuth apps |

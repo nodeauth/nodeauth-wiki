@@ -7,12 +7,12 @@ description: "NodeAuth 环境变量配置指南：说明必需的核心安全密
 
 ## 🔐 核心安全密钥 (必须配置)
 
-这些变量是系统运行的基石，**必须**设为 **32 位以上**的复杂随机字符串。[获取高强度随机字符串](https://tools.nodeauth.io)
+这些变量是系统运行的基石，**必须**设为 **32 位以上**的复杂随机字符串。[获取高强度随机字符串](https://tools.nodeauth.io/cn/)
 
 | 变量名 | 必填 | 作用与建议 |
 | :--- | :--- | :--- |
-| `ENCRYPTION_KEY` | ✅ | **核心：** 数据库加密密钥。所有的 2FA 种子在入库前都会用这个密钥加密。**设定后请勿更改**。要求 32 位以上随机码。可在 [tools.nodeauth.io](https://tools.nodeauth.io) 获取。 |
-| `JWT_SECRET` | ✅ | **登录：** 用于签发登录令牌。要求 32 位以上随机码。可在 [tools.nodeauth.io](https://tools.nodeauth.io) 获取。 |
+| `ENCRYPTION_KEY` | ✅ | **核心：** 数据库加密密钥。所有的 2FA 种子在入库前都会用这个密钥加密。**设定后请勿更改**。要求 32 位以上随机码。可在 [tools.nodeauth.io](https://tools.nodeauth.io/cn/) 获取。 |
+| `JWT_SECRET` | ✅ | **登录：** 用于签发登录令牌。要求 32 位以上随机码。可在 [tools.nodeauth.io](https://tools.nodeauth.io/cn/) 获取。 |
 
 > [!CAUTION]
 > **警告**：修改 `ENCRYPTION_KEY` 会导致所有已存账号的验证码计算错误。在备份完成前，请勿随意变动。
@@ -101,7 +101,7 @@ NodeAuth 拒绝公开注册，必须预设允许进入的用户。
 5. **填入环境变量**：
    *   `OAUTH_TELEGRAM_BOT_NAME` (对应 Telegram Bot 的 Username)
    *   `OAUTH_TELEGRAM_BOT_TOKEN` (对应 Telegram Bot 的 Token)
-   *   `OAUTH_TELEGRAM_WEBHOOK_SECRET`: 你在上面设置的 `<Secret>` 字符串。[获取高强度随机字符串](https://tools.nodeauth.io)
+   *   `OAUTH_TELEGRAM_WEBHOOK_SECRET`: 你在上面设置的 `<Secret>` 字符串。[获取高强度随机字符串](https://tools.nodeauth.io/cn/)
    *   *(可选)* `OAUTH_TELEGRAM_BOT_DOMAIN`: 如在特定反代环境下需要显式指定回调域名时可配置。
 
 ### 5. Gitee
@@ -297,7 +297,7 @@ X (Twitter) 登录不支持邮箱白名单，必须使用你的专属数字 ID�
 
 ### 🛠️ 快速上手 (三步搞定)
 
-1. **打开工具站**：访问 **[NodeAuth 部署助手 (tools.nodeauth.io)](https://tools.nodeauth.io)**。
+1. **打开工具站**：访问 **[NodeAuth 部署助手 (tools.nodeauth.io)](https://tools.nodeauth.io/cn/)**。
 2. **生成与转换**：
    *   生成 64 位随机码作为 `JWT_SECRET`。
    *   将你的其他环境变量信息粘贴进“AES 加密”框，填入`根密钥 (明文 JWT_SECRET)`，点击执行加密 *(注：仅当老用户在环境变量中同时配置了旧版 `NODEAUTH_LICENSE` 时，需展开「老用户兼容选项」一并填入，新部署留空即可)*。

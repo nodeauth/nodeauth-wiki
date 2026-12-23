@@ -25,6 +25,6 @@ NodeAuth 由 [NextMatrix LLC](https://nextmatrix.app) 开发并持续维护。�
 | **NodeAuth 总览仓库** | [github.com/nextmatrixllc/nodeauth](https://github.com/nextmatrixllc/nodeauth) | 汇总手机 App（含官方 APK）、扩展与自建服务端入口 |
 | **自建服务端分发仓库** | [github.com/nodeauth/nodeauth-byos](https://github.com/nodeauth/nodeauth-byos) | Cloudflare Workers 与 Docker 一键部署模板 |
 | **浏览器扩展仓库** | [github.com/nodeauth/nodeauth-browser-extension](https://github.com/nodeauth/nodeauth-browser-extension) | Chrome / Safari / Edge / Firefox 扩展源码与离线安装包 |
-| **部署辅助工具** | [tools.nodeauth.io](https://tools.nodeauth.io) | 浏览器本地生成随机密钥与加密环境变量 |
+| **部署辅助工具** | [tools.nodeauth.io](https://tools.nodeauth.io/cn/) | Cloudflare Workers 3 分钟极速部署向导、本地密钥生成与环境变量加密 |
 | **在线试用体验站** | [demo.nodeauth.io](https://demo.nodeauth.io) | 免部署试用自建服务端（BYOS）界面 |
 | **官方 Wiki** | [wiki.nodeauth.io](https://wiki.nodeauth.io) | 中英文使用与部署文档 |

@@ -54,8 +54,8 @@ description: "NodeAuth GitHub Action 自动化部署教程。面向开发者提�
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare Workers 后台右侧显示的账户 ID |
 | `CLOUDFLARE_D1_DATABASE_ID` | 你刚刚创建的 `nodeauth-db` 的 ID |
 | `CLOUDFLARE_D1_DATABASE_NAME` | `nodeauth-db` |
-| `ENCRYPTION_KEY` | 32 位以上随机密钥，从[tools.nodeauth.io](https://tools.nodeauth.io)获取。 |
-| `JWT_SECRET` | 32 位以上随机密钥，从[tools.nodeauth.io](https://tools.nodeauth.io)获取。 |
+| `ENCRYPTION_KEY` | 32 位以上随机密钥，从[tools.nodeauth.io](https://tools.nodeauth.io/cn/)获取。 |
+| `JWT_SECRET` | 32 位以上随机密钥，从[tools.nodeauth.io](https://tools.nodeauth.io/cn/)获取。 |
 | `OAUTH_ALLOWED_USERS` | 登录白名单，如：your@example.com |
 | **三方登录机密 (示例)** | **详细获取请参考 [登录平台配置](./env)** |
 | `OAUTH_GITHUB_CLIENT_ID` | 你申请的 GitHub Client ID |

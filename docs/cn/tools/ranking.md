@@ -42,6 +42,6 @@ description: "主流 11 款 2FA 验证器横向对比评测，以及 NodeAuth �
 
 ## 🌐 自建用户专用助手：`tools.nodeauth.io`
 
-如果你要自己部署 **BYOS 服务端**，可以打开 **[tools.nodeauth.io](https://tools.nodeauth.io)**（全部代码都在浏览器本地跑，不会上传你填的内容）：
-- 一键生成 32 / 64 / 128 位随机密钥（用来填 `JWT_SECRET` 和 `ENCRYPTION_KEY`）；
-- 把明文变量转成 `base64:`、`hex:` 或配合 `JWT_SECRET` 加密成 `aes:` 格式，方便安全写进 `docker-compose.yml` 或环境变量后台。
+如果你要自己部署 **BYOS 服务端**，可以直接打开 **[tools.nodeauth.io/cn/](https://tools.nodeauth.io/cn/)**：
+- **Cloudflare Workers 3 分钟极速部署向导**：可视化引导完成自动 Fork 仓库、创建并绑定 D1 数据库、生成并注入安全密钥、绑定域名与配置 GitHub 管理员登录（所有敏感凭据仅暂存于浏览器内存，通过无状态代理调用接口，不落盘、不记录）；
+- **纯本地密钥与编码/加密工具（零上传）**：在浏览器本地生成 32 / 64 / 128 位随机密钥（用于 `JWT_SECRET` 和 `ENCRYPTION_KEY`），或将明文环境变量转换为 `base64:`、`hex:` 与 `aes:` 格式，方便安全写入 Docker 或手动部署配置。

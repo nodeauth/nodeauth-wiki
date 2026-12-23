@@ -22,9 +22,9 @@ description: "NodeAuth 自建服务端（BYOS）部署方案：提供 Cloudflare
 
 ## 📖 部署顺序
 
-### 1. 准备配置参数
-1. **[生成随机密钥](https://tools.nodeauth.io)**：在浏览器本地生成 32 位以上的 `ENCRYPTION_KEY` 与 `JWT_SECRET`。
-2. **[环境变量配置指南](./env)**：查看白名单、三方登录和数据库参数填法。
+### 1. 选择部署方式
+- **Cloudflare Workers 用户（推荐）**：直接打开 **[NodeAuth 3 分钟极速部署向导](https://tools.nodeauth.io/cn/)**（详解见 [Cloudflare Worker 部署](./cf-worker)），全自动完成 Fork、D1 数据库、加密密钥、域名绑定与 GitHub 登录配置，无需手动填变量。
+- **Docker / GitHub Action 用户**：先到 **[部署辅助工具](https://tools.nodeauth.io/cn/)** 本地生成 32 位以上的 `ENCRYPTION_KEY` 与 `JWT_SECRET`（可按需批量加密配置），再参考 **[环境变量配置指南](./env)** 与对应教程完成部署。
 
 ### 2. 上线与初始化
 - 按教程完成 **[Cloudflare Worker 部署](./cf-worker)**、**[GitHub Action 自动化](./github-action)** 或 **[Docker 私有化部署](./docker)**。

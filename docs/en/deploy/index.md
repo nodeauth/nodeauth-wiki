@@ -22,9 +22,9 @@ If you want to host the Web interface, database, and sync backend under your own
 
 ## 📖 Setup Order
 
-### 1. Prepare Keys & Config
-1. **[Generate Random Keys](https://tools.nodeauth.io)**: Create 32+ character `ENCRYPTION_KEY` and `JWT_SECRET` locally.
-2. **[Environment Variables Guide](./env)**: Check allowlist formatting, login providers, and database settings.
+### 1. Choose Your Deployment Path
+- **Cloudflare Workers (Recommended)**: Open the **[3-Minute Deploy Wizard](https://tools.nodeauth.io/)** (details in [Cloudflare Worker](./cf-worker)) to automate repository forking, D1 setup, key generation, domain binding, and GitHub OAuth—no manual env editing needed.
+- **Docker / GitHub Action**: Use the **[Deploy Helper](https://tools.nodeauth.io/)** to generate 32+ character `ENCRYPTION_KEY` and `JWT_SECRET` locally (and optionally encrypt env vars), then review the **[Environment Variables Guide](./env)**.
 
 ### 2. Deploy & Connect Clients
 - Follow **[Cloudflare Worker](./cf-worker)**, **[GitHub Action](./github-action)**, or **[Docker](./docker)**.

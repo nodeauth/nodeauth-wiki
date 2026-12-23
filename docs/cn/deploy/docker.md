@@ -200,7 +200,7 @@ environment:
   - OAUTH_GOOGLE_CLIENT_SECRET=aes:iv:tag:cipher...
 ```
 
-> **提示**：此类格式的配置条目可以通过 **[部署助手](https://tools.nodeauth.io)** 一键批量生成。
+> **提示**：此类格式的配置条目可以通过 **[部署助手](https://tools.nodeauth.io/cn/)** 一键批量生成。
 
 > [!NOTE]
 > **关于应急恢复**：无论你在 `docker-compose.yml` 中如何加密，NodeAuth 在成功启动后为你生成的「应急恢复包 (PDF)」中始终会显示**解密后的明文密钥**。请务必妥善保存该 PDF 物理副本。

@@ -50,8 +50,9 @@ description: "认识 NodeAuth：全面了解 iOS/Android 手机 App、Chrome/Saf
 | :--- | :--- | :--- |
 | **BYOS 服务端仓库** | <img src="/icons/github.svg" width="16" height="16" alt="GitHub 图标" style="display:inline-block;vertical-align:middle;margin-right:6px;" /> **[nodeauth-byos](https://github.com/nodeauth/nodeauth-byos)** | 私有化后端与网页端，支持 Cloudflare Workers 与 Docker 部署 |
 | **在线试用体验站** | <img src="/icons/demo.svg" width="16" height="16" alt="在线演示图标" style="display:inline-block;vertical-align:middle;margin-right:6px;" /> **[demo.nodeauth.io](https://demo.nodeauth.io)** | 免部署在线预览自建服务端（BYOS）的界面与功能 |
+| **3 分钟部署向导** | **[tools.nodeauth.io](https://tools.nodeauth.io/cn/)** | Cloudflare Workers 一键引导部署，以及本地密钥生成与环境变量加密 |
 
-> 查看完整说明：[自建服务端部署方案](../deploy/)（部署时可通过 [tools.nodeauth.io](https://tools.nodeauth.io) 在本地生成随机密钥与加密配置）
+> 查看完整说明：[自建服务端部署方案](../deploy/)
 
 ---
 

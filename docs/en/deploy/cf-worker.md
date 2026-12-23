@@ -1,5 +1,5 @@
 ---
-description: "Step-by-step guide to deploying NodeAuth BYOS on Cloudflare Workers free tier by forking nodeauth/nodeauth-byos, setting keys, and binding a domain."
+description: "Step-by-step guide to deploying NodeAuth BYOS on Cloudflare Workers free tier. Recommended: use the 3-minute guided Deploy Wizard at tools.nodeauth.io, or follow the manual fallback steps."
 ---
 # Cloudflare Worker Deployment (Recommended)
 
@@ -8,13 +8,33 @@ This is the easiest and fastest way to host NodeAuth yourself—no VPS needed, r
 ---
 
 ## 📋 Deployment Prerequisites
-- **GitHub Account**: Used to Fork the code and authorize one-click deployment.
-- **Cloudflare Account**: Provides the Worker runtime environment.
-- **CF Hosted Domain (Optional)**: If you want to bind a custom domain, it must be hosted on CF (otherwise, `*.workers.dev` is assigned).
+- **GitHub Account**: Used to fork the repository and configure admin login.
+- **Cloudflare Account**: Provides the Worker runtime and D1 cloud database.
+- **CF Hosted Domain (Optional)**: If you want to bind a custom domain, it must be hosted on Cloudflare (otherwise `*.workers.dev` is assigned).
 
 ---
 
-## 🛠️ Deployment Steps
+## ⚡ Option 1: 3-Minute Guided Deploy Wizard (Recommended)
+
+Open the **[NodeAuth Deploy Wizard (tools.nodeauth.io)](https://tools.nodeauth.io/)** and follow the 6 guided steps to finish setup automatically—no manual environment variable editing required:
+
+1. **Connect GitHub Account**: Paste a minimal-scope token; the wizard automatically forks `nodeauth-byos` to your account and reads your GitHub email.
+2. **Deploy Worker on Cloudflare**: Connect your `nodeauth-byos` repository in Cloudflare and click **Deploy**, then wait for the initial deployment to succeed.
+3. **Grant Cloudflare Access**: Create and paste the pre-scoped Cloudflare API token.
+4. **Configure Access Domain**: Pick a custom domain hosted on Cloudflare (automatic DNS & SSL) or use a free `*.workers.dev` subdomain.
+5. **Initialize Database & Service Config**: Click **Start Auto-Configuration** to provision and bind D1, inject locally generated encryption keys, and attach your domain.
+6. **Configure Admin Login**: Verify allowed admin emails, create the pre-filled GitHub OAuth app, and paste `Client ID` / `Client Secret` to go live.
+
+> [!TIP]
+> **Security Note**: Your GitHub token, Cloudflare token, OAuth secret, and generated keys stay **strictly in browser memory** and are cleared on page reload. The proxy endpoint forwards requests statelessly without storing or logging credentials.
+
+Once live, open your URL and follow **[Initial Setup & Pairing](./setup)** to complete your first sign-in and save your Recovery Kit PDF.
+
+---
+
+## 🛠️ Option 2: Manual Setup (Fallback)
+
+If you prefer configuring everything manually in the Cloudflare dashboard, follow these steps:
 
 > [!NOTE]
 > The repository (`nodeauth/nodeauth-byos`) already contains prebuilt files—no local build step is needed. On first launch, the Worker creates the required D1 database tables automatically with no manual SQL import.
@@ -81,5 +101,3 @@ By default, Cloudflare assigns a `xxx.workers.dev` subdomain. If you have your o
 <summary>Click to view: Adding a Custom Domain</summary>
 <img height="250" alt="Bind a custom domain to NodeAuth Cloudflare Worker" src="/deploy/1315e3e3-5bcc-4d9f-a6b3-023de851cf9e.png" />
 </details>
-
-<!-- [📸 UI Mockup Tip: Screenshot of Cloudflare Workers dashboard's variable configuration interface] -->
