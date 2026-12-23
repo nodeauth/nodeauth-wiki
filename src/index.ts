@@ -97,7 +97,7 @@ export default {
         const targetUrl = new URL(candidatePath + url.search, url.origin);
         const assetRequest = candidatePath === url.pathname
             ? request
-            : new Request(targetUrl.toString(), { method: request.method, headers: request.headers });
+            : new Request(targetUrl.toString(), { method: request.method, headers: request.headers, redirect: 'manual' });
 
         const assetResp = await env.ASSETS.fetch(assetRequest);
 
