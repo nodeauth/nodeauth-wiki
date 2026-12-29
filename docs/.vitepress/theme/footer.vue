@@ -13,8 +13,8 @@
         {{ isZh ? '价格与授权' : 'Pricing' }}
       </a>
       <span class="sep" aria-hidden="true">·</span>
-      <a :href="isZh ? 'https://nextmatrix.app/cn/about/' : 'https://nextmatrix.app/about/'" target="_blank" rel="noopener noreferrer">
-        NextMatrix LLC
+      <a :href="isZh ? 'https://nextmatrix.app/cn/' : 'https://nextmatrix.app/'" target="_blank" rel="noopener noreferrer">
+        NextMatrix
       </a>
     </nav>
     <div class="doc-copyright">
